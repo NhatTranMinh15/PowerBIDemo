@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "342ff0c7452af055656e",
+  "displayName": "Market Insight",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "572bf18609a12eb232b9",
+    "type": "Default",
+    "parameters": []
+  },
+  "visualInteractions": [
+    {
+      "source": "675a0b0c3f48e24e1955",
+      "target": "413d41e22c67b7e84883",
+      "type": "NoFilter"
+    },
+    {
+      "source": "675a0b0c3f48e24e1955",
+      "target": "35b8838d91dd3ae7a205",
+      "type": "NoFilter"
+    }
+  ]
+}

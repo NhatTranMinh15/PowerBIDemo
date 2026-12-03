@@ -1,0 +1,176 @@
+table DimProduct
+	lineageTag: aed56141-e774-447f-8df5-8fdf09006e1c
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a23c8cb9-f305-4406-9054-bd2cd197ddca
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 9b471735-743b-49f4-89c9-53e155147d64
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDescription
+		dataType: string
+		lineageTag: 95dee4d2-9f41-4e66-b024-a961477a2e00
+		summarizeBy: none
+		sourceColumn: ProductDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1827f81e-1059-4147-af46-da8b732288b6
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		lineageTag: 3a851c61-6f1a-4aab-955c-7b87a611363c
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandName
+		dataType: string
+		lineageTag: ad48098f-5c10-4f1d-8dab-6b4dcec5bb92
+		summarizeBy: none
+		sourceColumn: BrandName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClassName
+		dataType: string
+		lineageTag: c9c7d44b-f01f-42f6-8626-8f9f2dfba3da
+		summarizeBy: none
+		sourceColumn: ClassName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColorName
+		dataType: string
+		lineageTag: 18a53ad9-c19f-446d-aa78-27c109cbd7d8
+		summarizeBy: none
+		sourceColumn: ColorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: 4a29bf60-b6d5-4a42-8eea-5de22b9b0bcd
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column SizeRange
+		dataType: string
+		lineageTag: 96b355dd-6401-4880-b508-a0244288e1f2
+		summarizeBy: none
+		sourceColumn: SizeRange
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: double
+		lineageTag: 33980512-db63-4fbd-b727-880c1b66d35c
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WeightUnitMeasureID
+		dataType: string
+		lineageTag: 5a9ede7b-3c36-406d-867c-d2f23317a005
+		summarizeBy: none
+		sourceColumn: WeightUnitMeasureID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: double
+		lineageTag: 98f10ed7-040d-444a-9794-6973deec0762
+		summarizeBy: none
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 6e1df047-2df0-42a7-b422-838d51e61e8f
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProductSubcategoryName
+		dataType: string
+		lineageTag: db968a2f-68c4-4462-88af-fd6796ecf803
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: accf5310-6814-430a-ab8c-17d7d1a42b51
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryName
+		dataType: string
+		lineageTag: 423090e7-7d75-47c9-9ed9-4c5eee123827
+		summarizeBy: none
+		sourceColumn: ProductCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'ProductCategoryName Hierarchy'
+		lineageTag: 2c34c117-0528-4e56-9135-5870d279592d
+
+		level ProductCategoryName
+			lineageTag: 61a8d3ea-6a41-48ef-8d0a-02c9346ce621
+			column: ProductCategoryName
+
+		level ProductSubcategoryName
+			lineageTag: 73439212-7a10-49a1-80ce-4efc9fd5cd6f
+			column: ProductSubcategoryName
+
+		level ProductName
+			lineageTag: f911090d-98ec-4205-a03b-50a39a7cfe48
+			column: ProductName
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(p_ServerName, p_DBName),
+				    dbo_DimProduct = Source{[Schema="dbo",Item="DimProduct"]}[Data]
+				in
+				    dbo_DimProduct
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

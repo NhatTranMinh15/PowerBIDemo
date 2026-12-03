@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimChannel","DimDate","DimProduct","DimRegion","Fact Sale","DimStore","LastUpdatedDateTable","Lookup","MeasureTable","p_ServerName","p_DBName"]
+
+annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
+
+ref table DimChannel
+ref table DimDate
+ref table DateTableTemplate_decd7292-b432-4774-a4fa-b56c6300526d
+ref table DimProduct
+ref table DimRegion
+ref table 'Fact Sale'
+ref table LocalDateTable_562f08a2-06ec-4e10-9a38-3c3e3eeff955
+ref table DimStore
+ref table LocalDateTable_13e98717-881c-481b-868d-2dbc93d8b28a
+ref table LocalDateTable_e0fde86d-01ab-4013-9902-b743e295814a
+ref table LastUpdatedDateTable
+ref table LocalDateTable_2770bbd1-2024-4e61-915e-2afa5606dded
+ref table Lookup
+ref table MeasureTable
+
+ref cultureInfo en-US
+

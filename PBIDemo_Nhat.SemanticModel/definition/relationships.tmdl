@@ -1,0 +1,40 @@
+relationship 673f2c54-a9f3-40e9-96be-97ebf90e0f32
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact Sale'.Date
+	toColumn: LocalDateTable_562f08a2-06ec-4e10-9a38-3c3e3eeff955.Date
+
+relationship e5c817c8-b19e-4fa9-b1b2-54772142dadc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStore.OpenDate
+	toColumn: LocalDateTable_13e98717-881c-481b-868d-2dbc93d8b28a.Date
+
+relationship c83b6169-618c-4113-9167-820f3a9c9af7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStore.CloseDate
+	toColumn: LocalDateTable_e0fde86d-01ab-4013-9902-b743e295814a.Date
+
+relationship 6553ecbe-d125-4e20-bd78-4739355362ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: LastUpdatedDateTable.LastUpdatedDate
+	toColumn: LocalDateTable_2770bbd1-2024-4e61-915e-2afa5606dded.Date
+
+relationship AutoDetected_1b1a6789-da1a-4848-bffb-34db94ce8322
+	fromColumn: 'Fact Sale'.ChannelKey
+	toColumn: DimChannel.ChannelKey
+
+relationship AutoDetected_4de40d54-b324-4762-83a8-25a0d40279f5
+	fromColumn: 'Fact Sale'.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship AutoDetected_420b8b46-b396-4d92-8c24-770f93080bb7
+	fromColumn: 'Fact Sale'.RegionKey
+	toColumn: DimRegion.RegionKey
+
+relationship AutoDetected_28d2a010-df82-4153-907c-2b63bc0ab5de
+	fromColumn: 'Fact Sale'.StoreKey
+	toColumn: DimStore.StoreKey
+
+relationship b6e8ada3-e620-168c-616b-736d28d0dc03
+	fromColumn: 'Fact Sale'.DateKey
+	toColumn: DimDate.Date
+

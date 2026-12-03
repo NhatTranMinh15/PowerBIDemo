@@ -1,0 +1,14 @@
+expression p_ServerName = "azuredb-hf162-dev.database.windows.net" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 550deb5e-ec72-4f91-9d4e-f1ca247e412c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression p_DBName = "DemoPBI" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9d7fd2f6-1e2b-4703-8548-5ced71ef6b74
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

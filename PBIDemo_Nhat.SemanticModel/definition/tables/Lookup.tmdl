@@ -1,0 +1,33 @@
+table Lookup
+	lineageTag: c1ecba0b-60ef-4bc9-b13a-37c01d44a7eb
+
+	column LookupID
+		dataType: int64
+		formatString: 0
+		lineageTag: 64798a39-99e5-4fd7-abd8-f8245baa1654
+		summarizeBy: count
+		sourceColumn: LookupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: string
+		lineageTag: 8b735251-56f7-4166-aec7-e2a4f7485069
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Lookup = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(p_ServerName, p_DBName),
+				    dbo_Lookup = Source{[Schema="dbo",Item="Lookup"]}[Data]
+				in
+				    dbo_Lookup
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

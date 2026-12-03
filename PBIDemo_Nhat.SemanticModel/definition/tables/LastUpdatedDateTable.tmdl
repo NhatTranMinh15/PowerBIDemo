@@ -1,0 +1,30 @@
+table LastUpdatedDateTable
+	lineageTag: 292711f3-336a-4b30-a097-be817ecaa7a4
+
+	column LastUpdatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 20792725-4526-4146-804d-dcfca5a67431
+		summarizeBy: none
+		sourceColumn: LastUpdatedDate
+
+		variation Variation
+			isDefault
+			relationship: 6553ecbe-d125-4e20-bd78-4739355362ee
+			defaultHierarchy: LocalDateTable_2770bbd1-2024-4e61-915e-2afa5606dded.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LastUpdatedDateTable = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(p_ServerName, p_DBName),
+				    dbo_LastUpdatedDateTable = Source{[Schema="dbo",Item="LastUpdatedDateTable"]}[Data]
+				in
+				    dbo_LastUpdatedDateTable
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

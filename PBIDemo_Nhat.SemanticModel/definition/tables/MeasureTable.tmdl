@@ -1,0 +1,924 @@
+table MeasureTable
+	lineageTag: d6432189-59c5-4f7d-a1c0-4ba281faeb63
+
+	measure 'Average Order Value MTD' = DIVIDE([Total Sales Amount MTD],[Total Sales Transaction MTD],0)
+		formatString: #,0
+		displayFolder: Average Order Value
+		lineageTag: 1a29c313-7319-4c69-a56d-b825a9868317
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Average Order Value MTD Growth' = DIVIDE([Average Order Value MTD VAR],[Average Order Value MTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Average Order Value
+		lineageTag: b1c8a247-6bbd-4203-b73b-e7cbf228b591
+
+	measure 'Average Order Value MTD Growth Arrow' =
+			
+			VAR TEMP = [Average Order Value MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Average Order Value
+		lineageTag: aefaab20-914a-4f7c-82b4-4c495abfeb5e
+
+	measure 'Average Order Value MTD Growth Arrow Value' =
+			
+			VAR TEMP = [Average Order Value MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Average Order Value
+		lineageTag: 4229b81c-9c9f-4eea-94c5-82e7ca786fd7
+
+	measure 'Average Order Value MTD Previous' = DIVIDE([Total Sales Amount MTD Previous],[Total Sales Transaction MTD Previous],0)
+		formatString: #,0
+		displayFolder: Average Order Value
+		lineageTag: c9a484a9-a1ba-4d26-93a4-87c9678e0608
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Average Order Value MTD VAR' = [Average Order Value MTD] - [Average Order Value MTD Previous]
+		formatString: #,0
+		displayFolder: Average Order Value
+		lineageTag: 225efcc1-50fd-4c4c-bea4-9f1cba4f27ec
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Average Order Value Period To Date' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Average Order Value YTD], [Average Order Value MTD])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Average Order Value
+		lineageTag: 32b1006e-90d5-44d3-9dd1-b4d57e48a3e3
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Average Order Value Period To Date Growth' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Average Order Value YTD Growth], [Average Order Value MTD Growth])
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: Average Order Value
+		lineageTag: 91c4c7ba-ff3b-4581-bdc0-cee0df1b5ba7
+
+	measure 'Average Order Value Period To Date Growth Arrow' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Average Order Value YTD Growth Arrow], [Average Order Value MTD Growth Arrow])
+		displayFolder: Average Order Value
+		lineageTag: 6604b928-7c6d-412c-8826-1dfaadb25c8a
+
+	measure 'Average Order Value Period To Date Growth Arrow Value' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Average Order Value YTD Growth Arrow Value], [Average Order Value MTD Growth Arrow Value])
+		formatString: 0
+		displayFolder: Average Order Value
+		lineageTag: 52c55c5a-cb5f-4275-9cef-6621d4f8c79f
+
+	measure 'Average Order Value Period To Date VAR' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Average Order Value YTD VAR], [Average Order Value MTD VAR])
+		formatString: #,0
+		displayFolder: Average Order Value
+		lineageTag: 5da0704f-b07e-45ed-ad3b-4b38a2b3eb20
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Average Order Value YTD' = DIVIDE([Total Sales Amount YTD],[Total Sales Transaction YTD],0)
+		formatString: #,0
+		displayFolder: Average Order Value
+		lineageTag: e17854c1-33fc-49d8-97aa-158c18a6f70e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Average Order Value YTD Growth' = DIVIDE([Average Order Value YTD VAR],[Average Order Value YTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Average Order Value
+		lineageTag: af82c0c4-202f-4cb9-8e93-1a3e08afc75f
+
+	measure 'Average Order Value YTD Growth Arrow' =
+			
+			VAR TEMP = [Average Order Value YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Average Order Value
+		lineageTag: 7b5d6523-5607-4f99-9c0c-85b3229a8e5b
+
+	measure 'Average Order Value YTD Growth Arrow Value' =
+			
+			VAR TEMP = [Average Order Value YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Average Order Value
+		lineageTag: 2d915e11-3500-4939-a2a8-57188c3fe518
+
+	measure 'Average Order Value YTD Previous' = DIVIDE([Total Sales Amount YTD Previous],[Total Sales Transaction YTD Previous],0)
+		formatString: #,0
+		displayFolder: Average Order Value
+		lineageTag: 3c82c53a-f279-44a1-8dd9-b336f7a83145
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Average Order Value YTD VAR' = [Average Order Value YTD] - [Average Order Value YTD Previous]
+		formatString: #,0
+		displayFolder: Average Order Value
+		lineageTag: 58365a7f-0e19-40e6-a89d-af2ce897778c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Gross Profit Margin MTD' = DIVIDE([Gross Profit MTD],[Total Sales Amount MTD],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: 07817896-0ec5-422c-8ab6-a67e74263ed1
+
+	measure 'Gross Profit Margin MTD Growth' = DIVIDE([Gross Profit Margin MTD VAR],[Gross Profit Margin MTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: 97470a75-81be-4d09-af78-ca8a9f0b264c
+
+	measure 'Gross Profit Margin MTD Growth Arrow' =
+			
+			VAR TEMP = [Gross Profit Margin MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Gross Profit Margin
+		lineageTag: 48aff7ea-297c-4e50-8841-183c16076e38
+
+	measure 'Gross Profit Margin MTD Growth Arrow Value' =
+			
+			VAR TEMP = [Gross Profit Margin MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Gross Profit Margin
+		lineageTag: b749b7a1-8a27-45b2-bebc-999a30f41fcb
+
+	measure 'Gross Profit Margin MTD Previous' = DIVIDE([Gross Profit MTD Previous],[Total Sales Amount MTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: 78dce5ab-072f-4490-96d2-9454f49f9b32
+
+	measure 'Gross Profit Margin MTD VAR' = [Gross Profit Margin MTD] - [Gross Profit Margin MTD Previous]
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: 281e2c4b-1a50-4dee-8823-43424585b7e5
+
+	measure 'Gross Profit Margin Period To Date' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit Margin YTD], [Gross Profit Margin MTD])
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: ecb956e6-8407-42ec-b5ba-7463656ca031
+
+	measure 'Gross Profit Margin Period To Date Growth' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit Margin YTD Growth], [Gross Profit Margin MTD Growth])
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: Gross Profit Margin
+		lineageTag: d71298a6-0162-4d87-8b80-f5afbdc7a326
+
+	measure 'Gross Profit Margin Period To Date Growth Arrow' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit Margin YTD Growth Arrow], [Gross Profit Margin MTD Growth Arrow])
+		displayFolder: Gross Profit Margin
+		lineageTag: 127d3ddb-f09b-4fe7-b952-a8f49d722480
+
+	measure 'Gross Profit Margin Period To Date Growth Arrow Value' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit Margin YTD Growth Arrow Value], [Gross Profit Margin MTD Growth Arrow Value])
+		formatString: 0
+		displayFolder: Gross Profit Margin
+		lineageTag: a85aaa65-3fbb-47b6-8d09-d2e203dbf00f
+
+	measure 'Gross Profit Margin Period To Date VAR' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit Margin YTD VAR], [Gross Profit Margin MTD VAR])
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: f86c201d-e34d-4cb9-9313-b6f6578cd92b
+
+	measure 'Gross Profit Margin YTD' = DIVIDE([Gross Profit YTD],[Total Sales Amount YTD],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: be537dd0-3b49-4fdb-9cde-b1788dec66c9
+
+	measure 'Gross Profit Margin YTD Growth' = DIVIDE([Gross Profit Margin YTD VAR],[Gross Profit Margin YTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: fb380252-e186-40f1-b2b5-315b5acbf553
+
+	measure 'Gross Profit Margin YTD Growth Arrow' =
+			
+			VAR TEMP = [Gross Profit Margin YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Gross Profit Margin
+		lineageTag: 96b7e579-f969-4f15-9931-4c6e658cd917
+
+	measure 'Gross Profit Margin YTD Growth Arrow Value' =
+			
+			VAR TEMP = [Gross Profit Margin YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Gross Profit Margin
+		lineageTag: abca6722-a28a-4da0-be09-888789f41e14
+
+	measure 'Gross Profit Margin YTD Previous' = DIVIDE([Gross Profit YTD Previous],[Total Sales Amount YTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: d9ac8785-a7a9-49da-81ab-ac34b09f4cc8
+
+	measure 'Gross Profit Margin YTD VAR' = [Gross Profit Margin YTD] - [Gross Profit Margin YTD Previous]
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit Margin
+		lineageTag: 55f56f80-7d72-4618-bf30-6ab49adee7eb
+
+	measure 'Gross Profit MTD' = [Total Sales Amount MTD] - [Total Cost MTD]
+		formatString: #,0
+		displayFolder: Gross Profit
+		lineageTag: d3c413ac-9718-468e-9cf6-7f1252637438
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Gross Profit MTD Growth' = DIVIDE([Gross Profit MTD VAR],[Gross Profit MTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit
+		lineageTag: 37405c8d-86f5-4097-89c1-d001686ddc2e
+
+	measure 'Gross Profit MTD Growth Arrow' =
+			
+			VAR TEMP = [Gross Profit MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Gross Profit
+		lineageTag: 2396e061-4318-4823-a22e-f48db0f9263b
+
+	measure 'Gross Profit MTD Growth Arrow Value' =
+			
+			VAR TEMP = [Gross Profit MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Gross Profit
+		lineageTag: 89cc47ec-25ac-428d-a4a3-e3ab08f5bd31
+
+	measure 'Gross Profit MTD Previous' = [Total Sales Amount MTD Previous] - [Total Cost MTD Previous]
+		displayFolder: Gross Profit
+		lineageTag: bd8fb0e0-cef3-4291-911b-39de75222411
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit MTD VAR' = [Gross Profit MTD] - [Gross Profit MTD Previous]
+		displayFolder: Gross Profit
+		lineageTag: 1a98b69b-c868-4afa-9fe9-64f507ae45e1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit Period To Date' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit YTD], [Gross Profit MTD])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Gross Profit
+		lineageTag: de5dfedc-40aa-4636-9f7d-3dc26f39a921
+
+	measure 'Gross Profit Period To Date Growth' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit YTD Growth], [Gross Profit MTD Growth])
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: Gross Profit
+		lineageTag: 6a9169b3-058c-4c31-80a0-b1f0546b7082
+
+	measure 'Gross Profit Period To Date Growth Arrow' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit YTD Growth Arrow], [Gross Profit MTD Growth Arrow])
+		displayFolder: Gross Profit
+		lineageTag: 1e0686b4-5b9b-4453-ad34-bc3e63b9419f
+
+	measure 'Gross Profit Period To Date Growth Arrow Value' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit YTD Growth Arrow Value], [Gross Profit MTD Growth Arrow Value])
+		formatString: 0
+		displayFolder: Gross Profit
+		lineageTag: 5bfc12c3-7257-46e8-99bd-d861f63c7869
+
+	measure 'Gross Profit Period To Date VAR' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Gross Profit YTD VAR], [Gross Profit MTD VAR])
+		formatString: #,0
+		displayFolder: Gross Profit
+		lineageTag: 148bcf9c-6315-444b-8163-af8e6c0d51fa
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Gross Profit YTD' = [Total Sales Amount YTD] - [Total Cost YTD]
+		displayFolder: Gross Profit
+		lineageTag: 9b41a085-903d-4b13-8a54-86d4f2381122
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit YTD Growth' = DIVIDE([Gross Profit YTD VAR],[Gross Profit YTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Gross Profit
+		lineageTag: 7a2d7d9a-45ea-4167-b60f-653a2c9848b0
+
+	measure 'Gross Profit YTD Growth Arrow' =
+			
+			VAR TEMP = [Gross Profit YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Gross Profit
+		lineageTag: c88cac96-99bd-4257-83a2-ea7916a3248d
+
+	measure 'Gross Profit YTD Growth Arrow Value' =
+			
+			VAR TEMP = [Gross Profit YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Gross Profit
+		lineageTag: 2f69bc06-df15-436b-8c5f-42626ad3ef90
+
+	measure 'Gross Profit YTD Previous' = [Total Sales Amount YTD Previous] - [Total Cost YTD Previous]
+		displayFolder: Gross Profit
+		lineageTag: b385f5f4-3330-436c-9f54-852b64845fa8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit YTD VAR' = [Gross Profit YTD] - [Gross Profit YTD Previous]
+		displayFolder: Gross Profit
+		lineageTag: d71d20d4-0145-4ffe-b22b-677a210ae87f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Amount Period To Date Growth Arrow Value' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Sales Amount YTD Growth Arrow Value], [Total Sales Amount MTD Growth Arrow Value])
+		formatString: 0
+		displayFolder: Total Sales Amount
+		lineageTag: a6f4ea38-550f-4f99-b0f0-285637289107
+
+	measure 'Smart Title - Active Stores' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			var template = "Active Stores {var_MTD_YTD}"
+			return SUBSTITUTE(template, "{var_MTD_YTD}", selected_YTD_MTD)
+		displayFolder: Titles
+		lineageTag: 64a5d8a5-13e3-4a22-bc8e-3daec5b8027f
+
+	measure 'Smart Title - Average Order Value' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			var template = "Average Order Value {var_MTD_YTD}"
+			return SUBSTITUTE(template, "{var_MTD_YTD}", selected_YTD_MTD)
+		displayFolder: Titles
+		lineageTag: e9a24e16-0ccb-4b13-9ba2-c5e28f7f57ac
+
+	measure 'Smart Title - Gross Profit Margin' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			var template = "Gross Margin % {var_MTD_YTD}"
+			return SUBSTITUTE(template, "{var_MTD_YTD}", selected_YTD_MTD)
+		displayFolder: Titles
+		lineageTag: 2ff43cd4-079a-4aab-bb2f-c90ec879f792
+
+	measure 'Smart Title - Growth' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", "YoY", "MoM")
+		displayFolder: Titles
+		lineageTag: 7f00c4d3-0171-40fe-9732-860a285c186f
+
+	measure 'Smart Title - Growth 1' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			var template = "{var_MTD_YTD} Growth %"
+			var replaced_value = if(selected_YTD_MTD = "YTD", "YoY", "MoM")
+			return SUBSTITUTE(template, "{var_MTD_YTD}", replaced_value)
+		displayFolder: Titles
+		lineageTag: 7030db79-6829-4dcb-a68e-0a740c9fb222
+
+	measure 'Smart Title - Last Updated Date' =
+			
+			var LastUpdatedDate = FORMAT(MAX(LastUpdatedDateTable[LastUpdatedDate]), "DD MMM YYYY")
+			var template = "Last Updated: {LastUpdatedDate}"
+			return SUBSTITUTE(template, "{LastUpdatedDate}", LastUpdatedDate)
+		displayFolder: Titles
+		lineageTag: 93a69249-bf0f-436c-847d-895d3609c6a8
+
+	measure 'Smart Title - Total Sales' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			var template = "Total Sales {var_MTD_YTD}"
+			return SUBSTITUTE(template, "{var_MTD_YTD}", selected_YTD_MTD)
+		displayFolder: Titles
+		lineageTag: a0fafc18-462f-4d26-a37e-e64ac2171f5a
+
+	measure 'Title - Main' = "Sales Performance Dashboard"
+		displayFolder: Titles
+		lineageTag: 0269182e-5bee-4bf7-9298-bc4259b84544
+
+	measure 'Total Active Stores MTD' = TOTALMTD(DISTINCTCOUNT('Fact Sale'[StoreKey]), DimDate[Date])
+		formatString: #,0
+		displayFolder: Total Active Stores
+		lineageTag: c388766a-a9df-4546-8032-4a5dbe3ef881
+
+	measure 'Total Active Stores MTD Growth' = DIVIDE([Total Active Stores MTD VAR],[Total Active Stores MTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Total Active Stores
+		lineageTag: b43b6978-5a10-4376-8241-a107966d9c2d
+
+	measure 'Total Active Stores MTD Growth Arrow' =
+			
+			VAR TEMP = [Total Active Stores MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Total Active Stores
+		lineageTag: a4ccf619-26d3-4d16-8006-879c60e7268f
+
+	measure 'Total Active Stores MTD Growth Arrow Value' =
+			
+			VAR TEMP = [Total Active Stores MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Total Active Stores
+		lineageTag: b835f2b3-2d74-45ca-90df-982af38500d3
+
+	measure 'Total Active Stores MTD Previous' =
+			CALCULATE(
+			    [Total Active Stores MTD],
+			    DATEADD(DimDate[Date],-1,MONTH)
+			)
+		formatString: #,0
+		displayFolder: Total Active Stores
+		lineageTag: 34e55eee-96bc-4beb-82c0-2363a352485b
+
+	measure 'Total Active Stores MTD VAR' = [Total Active Stores MTD] - [Total Active Stores MTD Previous]
+		formatString: #,0
+		displayFolder: Total Active Stores
+		lineageTag: ffc90d45-a745-44c7-bdb2-b8bb52a46ad2
+
+	measure 'Total Active Stores Period To Date' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Active Stores YTD], [Total Active Stores MTD])
+		formatString: #,0
+		displayFolder: Total Active Stores
+		lineageTag: 85d8c0f5-1aa3-4c26-9b7d-09802ecfa17b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Active Stores Period To Date Growth' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Active Stores YTD Growth], [Total Active Stores MTD Growth])
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: Total Active Stores
+		lineageTag: 5692d6c7-e2a0-4b2b-89a6-414a9324e4b8
+
+	measure 'Total Active Stores Period To Date Growth Arrow' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Active Stores YTD Growth Arrow], [Total Active Stores MTD Growth Arrow])
+		displayFolder: Total Active Stores
+		lineageTag: 1cb3d87a-ea9e-418a-a70b-166b5f8a86ca
+
+	measure 'Total Active Stores Period To Date Growth Arrow Value' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Active Stores YTD Growth Arrow Value], [Total Active Stores MTD Growth Arrow Value])
+		formatString: 0
+		displayFolder: Total Active Stores
+		lineageTag: 56ccfd0b-72a9-4f58-bb7f-1cacb215ada6
+
+	measure 'Total Active Stores Period To Date VAR' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Active Stores YTD VAR], [Total Active Stores MTD VAR])
+		formatString: #,0
+		displayFolder: Total Active Stores
+		lineageTag: 2164f39d-8a8c-4f73-9c87-efa652ebf2cd
+
+	measure 'Total Active Stores YTD' = TOTALYTD(DISTINCTCOUNT('Fact Sale'[StoreKey]), DimDate[Date])
+		formatString: #,0
+		displayFolder: Total Active Stores
+		lineageTag: bb3c05c5-dcef-4d58-99bb-8b4a6226074e
+
+	measure 'Total Active Stores YTD Growth' = DIVIDE([Total Active Stores YTD VAR],[Total Active Stores YTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Total Active Stores
+		lineageTag: 39f96f2b-9826-49fa-a47e-64391899ca2c
+
+	measure 'Total Active Stores YTD Growth Arrow' =
+			
+			VAR TEMP = [Total Active Stores YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Total Active Stores
+		lineageTag: d5023d5e-0335-4e3c-98d3-e05ade07caea
+
+	measure 'Total Active Stores YTD Growth Arrow Value' =
+			
+			VAR TEMP = [Total Active Stores YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Total Active Stores
+		lineageTag: 4bf4b23a-6136-4963-aea9-982d6e17c700
+
+	measure 'Total Active Stores YTD Previous' =
+			CALCULATE(
+			    [Total Active Stores YTD],
+			    DATEADD(DimDate[Date],-1,YEAR)
+			)
+		formatString: #,0
+		displayFolder: Total Active Stores
+		lineageTag: f068d34d-84c9-42d1-94b5-b94106803951
+
+	measure 'Total Active Stores YTD VAR' = [Total Active Stores YTD] - [Total Active Stores YTD Previous]
+		formatString: #,0
+		displayFolder: Total Active Stores
+		lineageTag: aed4cbdb-079c-410e-bd97-58098380a3ab
+
+	measure 'Total Cost MTD' = TOTALMTD(SUM('Fact Sale'[TotalCost]), DimDate[Date])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Total Cost
+		lineageTag: f262ab1d-c7a4-48c4-844b-14d96e605cd5
+
+	measure 'Total Cost MTD Previous' =
+			CALCULATE(
+			    [Total Cost MTD],
+			    DATEADD(DimDate[Date],-1,MONTH)
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Total Cost
+		lineageTag: 37e5b370-3740-4e13-bbe7-cbb0ec74f36e
+
+	measure 'Total Cost YTD' = TOTALYTD(SUM('Fact Sale'[TotalCost]), DimDate[Date])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Total Cost
+		lineageTag: e423a649-00e3-4664-80cb-d341d70070e1
+
+	measure 'Total Cost YTD Previous' =
+			CALCULATE(
+			    [Total Cost YTD],
+			    DATEADD(DimDate[Date],-1,YEAR)
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Total Cost
+		lineageTag: 2f340f43-6dc7-472e-895d-e73d11de42ee
+
+	measure 'Total Sales Amount Growth (Period To Date vs Last Year)' =
+			
+			var Total_Sales_Amount_Last_Year = [Total Sales Amount Period To Date Last Year]
+			var Total_Sales_Amount_Var = [Total Sales Amount Period To Date] - Total_Sales_Amount_Last_Year
+			return DIVIDE(Total_Sales_Amount_Var,Total_Sales_Amount_Last_Year,0)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: Total Sales Amount
+		lineageTag: 7b4a6879-62a0-41c1-a484-0079f2aec84a
+
+	measure 'Total Sales Amount MTD' = TOTALMTD(SUM('Fact Sale'[SalesAmount]), DimDate[Date])
+		formatString: #,0
+		displayFolder: Total Sales Amount
+		lineageTag: e35f126b-1309-4afb-8516-22ff1b7db576
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales Amount MTD Growth' = DIVIDE([Total Sales Amount MTD VAR],[Total Sales Amount MTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Total Sales Amount
+		lineageTag: 870d48be-9e61-47f3-8273-0db57adfaf0b
+
+	measure 'Total Sales Amount MTD Growth Arrow' =
+			
+			VAR TEMP = [Total Sales Amount MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Total Sales Amount
+		lineageTag: a3b06050-373d-4424-a754-6fcdd18a9269
+
+	measure 'Total Sales Amount MTD Growth Arrow Value' =
+			
+			VAR TEMP = [Total Sales Amount MTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Total Sales Amount
+		lineageTag: f9f61509-3f8b-489f-abdc-a581d8525ece
+
+	measure 'Total Sales Amount MTD Last Year' =
+			CALCULATE(
+			    [Total Sales Amount MTD],
+			    DATEADD(DimDate[Date],-1,YEAR)
+			)
+		formatString: #,0
+		displayFolder: Total Sales Amount
+		lineageTag: b23ef53f-518c-4ff3-9414-d9e88836854c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales Amount MTD Previous' =
+			CALCULATE(
+			    [Total Sales Amount MTD],
+			    DATEADD(DimDate[Date],-1,MONTH)
+			)
+		formatString: #,0
+		displayFolder: Total Sales Amount
+		lineageTag: 60cd410b-552f-47de-99e3-0abdbf7eda23
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales Amount MTD VAR' = [Total Sales Amount MTD] - [Total Sales Amount MTD Previous]
+		formatString: #,0
+		displayFolder: Total Sales Amount
+		lineageTag: a8b73574-9117-4cef-bbd2-b0471b93b3b1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales Amount Period To Date' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Sales Amount YTD], [Total Sales Amount MTD])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Total Sales Amount
+		lineageTag: 9efac64f-f2eb-4539-947c-96f4d7caa02b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Sales Amount Period To Date Growth' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Sales Amount YTD Growth], [Total Sales Amount MTD Growth])
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: Total Sales Amount
+		lineageTag: dba182db-53a0-4073-be3d-6db43ddfb349
+
+	measure 'Total Sales Amount Period To Date Growth Arrow' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Sales Amount YTD Growth Arrow], [Total Sales Amount MTD Growth Arrow])
+		displayFolder: Total Sales Amount
+		lineageTag: e32c0368-6c85-48a1-a967-ecadd43326d8
+
+	measure 'Total Sales Amount Period To Date Last Year' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Sales Amount YTD Previous], [Total Sales Amount MTD Last Year])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Total Sales Amount
+		lineageTag: 10cf7c95-55ed-4d18-ae39-be8e3d92ee80
+
+	measure 'Total Sales Amount Period To Date VAR' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Sales Amount YTD VAR], [Total Sales Amount MTD VAR])
+		formatString: #,0
+		displayFolder: Total Sales Amount
+		lineageTag: 6e048ae9-d305-4c55-b19a-97e23efffc5c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales Amount YTD' = TOTALYTD(SUM('Fact Sale'[SalesAmount]), DimDate[Date])
+		formatString: #,0
+		displayFolder: Total Sales Amount
+		lineageTag: 8767d628-adb2-4e7e-b289-36c5561bfe62
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales Amount YTD Growth' = DIVIDE([Total Sales Amount YTD VAR],[Total Sales Amount YTD Previous],0)
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Total Sales Amount
+		lineageTag: b62779b7-757f-4276-8e30-912973416a82
+
+	measure 'Total Sales Amount YTD Growth Arrow' =
+			
+			VAR TEMP = [Total Sales Amount YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,UNICHAR(9650),
+			    TEMP = 0,UNICHAR(9654),
+			    TEMP < 0,UNICHAR(9660),
+			    ISBLANK(TEMP)," ",
+			BLANK()
+			)
+		displayFolder: Total Sales Amount
+		lineageTag: aef4db6f-4c65-442c-ae62-ecc21c672620
+
+	measure 'Total Sales Amount YTD Growth Arrow Value' =
+			
+			VAR TEMP = [Total Sales Amount YTD Growth]
+			Return
+			SWITCH(TRUE(),
+			    TEMP > 0,1,
+			    TEMP = 0,0,
+			    TEMP < 0,-1,
+			    ISBLANK(TEMP),BLANK(),
+			BLANK()
+			)
+		formatString: 0
+		displayFolder: Total Sales Amount
+		lineageTag: b76e609e-f782-4990-b91a-93e2fded14f8
+
+	measure 'Total Sales Amount YTD Previous' =
+			CALCULATE(
+			    [Total Sales Amount YTD],
+			    DATEADD(DimDate[Date],-1,YEAR)
+			)
+		formatString: #,0
+		displayFolder: Total Sales Amount
+		lineageTag: 558d6d16-b908-49a1-8403-8846e7340f96
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales Amount YTD VAR' = [Total Sales Amount YTD] - [Total Sales Amount YTD Previous]
+		formatString: #,0
+		displayFolder: Total Sales Amount
+		lineageTag: d9c7ff52-969e-4838-a2bf-71486f3fed09
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Sales Transaction MTD' = TOTALMTD(COUNT('Fact Sale'[SalesKey]), DimDate[Date])
+		formatString: #,0
+		displayFolder: Total Sales Transaction
+		lineageTag: 247a2ab1-a3c8-421c-824b-f7108fd87b68
+
+	measure 'Total Sales Transaction MTD Previous' =
+			CALCULATE(
+			    [Total Sales Transaction MTD],
+			    DATEADD(DimDate[Date],-1,MONTH)
+			)
+		formatString: #,0
+		displayFolder: Total Sales Transaction
+		lineageTag: 26a6cc7c-d8ed-4837-88ba-5588c892f268
+
+	measure 'Total Sales Transaction YTD' = TOTALYTD(COUNT('Fact Sale'[SalesKey]), DimDate[Date])
+		formatString: #,0
+		displayFolder: Total Sales Transaction
+		lineageTag: 32fdf641-fa52-4747-976f-5746f5b5aae0
+
+	measure 'Total Sales Transaction YTD Previous' =
+			CALCULATE(
+			    [Total Sales Transaction YTD],
+			    DATEADD(DimDate[Date],-1,YEAR)
+			)
+		formatString: #,0
+		displayFolder: Total Sales Transaction
+		lineageTag: 0768e8d1-6271-44f0-bd28-b0f1d9dfe6e0
+
+	measure 'Total Cost Period To Date' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Cost YTD], [Total Cost MTD])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Total Cost
+		lineageTag: 32c5e2a0-a6e4-4244-902f-1b952908c98e
+
+	/// Vinh Test deployment pipeline
+	/// 
+	column Column2
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ef761c8-bd30-40ed-a024-500645f0a9ed
+		summarizeBy: sum
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MeasureTable = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(p_ServerName, p_DBName),
+				    dbo_MeasureTable = Source{[Schema="dbo",Item="MeasureTable"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dbo_MeasureTable,{{"Column1", "Column2"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

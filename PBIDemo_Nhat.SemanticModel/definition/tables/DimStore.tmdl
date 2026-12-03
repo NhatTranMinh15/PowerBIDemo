@@ -1,0 +1,152 @@
+table DimStore
+	lineageTag: 48c363ca-b344-438d-9585-b5c621f95bee
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b3a35ba-f8cb-4dff-b9ed-5c8885b97fb8
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreManager
+		dataType: int64
+		formatString: 0
+		lineageTag: 85b920ef-541c-4d6d-b347-ea5c00edcec0
+		summarizeBy: sum
+		sourceColumn: StoreManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreName
+		dataType: string
+		lineageTag: 711b1ca0-f096-40b2-82f4-e3f5f857a79e
+		summarizeBy: none
+		sourceColumn: StoreName
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0adb9b48-839c-484a-b3a7-8117904468fd
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+		variation Variation
+			isDefault
+			relationship: e5c817c8-b19e-4fa9-b1b2-54772142dadc
+			defaultHierarchy: LocalDateTable_13e98717-881c-481b-868d-2dbc93d8b28a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CloseDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5fce09d1-602e-4b58-8705-c7eec3c4a558
+		summarizeBy: none
+		sourceColumn: CloseDate
+
+		variation Variation
+			isDefault
+			relationship: c83b6169-618c-4113-9167-820f3a9c9af7
+			defaultHierarchy: LocalDateTable_e0fde86d-01ab-4013-9902-b743e295814a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZipCode
+		dataType: string
+		lineageTag: f101dfe3-1b2d-4396-a701-cbe0b9b81aa5
+		summarizeBy: none
+		sourceColumn: ZipCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorePhone
+		dataType: string
+		lineageTag: efd5990c-11bf-423e-b588-ff78323938d1
+		summarizeBy: none
+		sourceColumn: StorePhone
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine1
+		dataType: string
+		lineageTag: b5b589b6-d62e-46bc-bd44-836ea279a698
+		summarizeBy: none
+		sourceColumn: AddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine2
+		dataType: string
+		lineageTag: 0d818f3d-be4c-4d12-b136-45baddff1685
+		summarizeBy: none
+		sourceColumn: AddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 121119d9-38e4-4af5-bb37-2a6714e11376
+		summarizeBy: sum
+		sourceColumn: EmployeeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellingAreaSize
+		dataType: int64
+		formatString: 0
+		lineageTag: b5b01861-1271-4ad7-a358-03d24dbd3197
+		summarizeBy: sum
+		sourceColumn: SellingAreaSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerFirstName
+		dataType: string
+		lineageTag: 0086a3ae-de02-4ace-bbd3-e6b491f5cb46
+		summarizeBy: none
+		sourceColumn: ManagerFirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerLastName
+		dataType: string
+		lineageTag: f5f5c4be-f71f-453f-937a-3b0bf3f02215
+		summarizeBy: none
+		sourceColumn: ManagerLastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellingAreaSizeGroup
+		dataType: string
+		lineageTag: 9cfe96ba-0fcb-456a-86c3-1a1de026b868
+		summarizeBy: none
+		sourceColumn: SellingAreaSizeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCountGroup
+		dataType: string
+		lineageTag: 8a5d918d-1da7-4392-938e-e58e5eeca52c
+		summarizeBy: none
+		sourceColumn: EmployeeCountGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStore = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(p_ServerName, p_DBName),
+				    dbo_DimStore = Source{[Schema="dbo",Item="DimStore"]}[Data]
+				in
+				    dbo_DimStore
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

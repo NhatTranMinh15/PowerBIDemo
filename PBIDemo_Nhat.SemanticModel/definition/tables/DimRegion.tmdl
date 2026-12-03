@@ -1,0 +1,76 @@
+table DimRegion
+	lineageTag: a477c6bf-fde8-4001-ab7c-82cada5c807a
+
+	column RegionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d84579fb-4813-413b-aa83-b5127ca62545
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContinentName
+		dataType: string
+		lineageTag: 5ac76f9b-f78f-4ae9-b40d-3f2b455b6e5b
+		summarizeBy: none
+		sourceColumn: ContinentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CityName
+		dataType: string
+		lineageTag: c08000e3-290b-4281-9cd3-bac3cd2605f5
+		summarizeBy: none
+		sourceColumn: CityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvinceName
+		dataType: string
+		lineageTag: a4db34a5-b8cb-4791-88c4-b16dd7e555c6
+		summarizeBy: none
+		sourceColumn: StateProvinceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: 3e06fc92-88c7-4060-a9eb-7f255034f0ec
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'ContinentName Hierarchy'
+		lineageTag: da048c6c-d247-41e9-85d3-02384729e954
+
+		level Market
+			lineageTag: 4fbf7e45-a9e1-4009-be14-9d4f5a8988c9
+			column: ContinentName
+
+		level CountryName
+			lineageTag: de2a61c4-b225-4b5a-9792-625767a4b7ff
+			column: CountryName
+
+		level StateProvinceName
+			lineageTag: dacaed2e-c4d4-4d9a-a8af-0228d7565ae1
+			column: StateProvinceName
+
+		level CityName
+			lineageTag: 4e0dcad5-d4ea-43d5-9f67-9aaef08de564
+			column: CityName
+
+	partition DimRegion = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(p_ServerName, p_DBName),
+				    dbo_DimRegion = Source{[Schema="dbo",Item="DimRegion"]}[Data]
+				in
+				    dbo_DimRegion
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

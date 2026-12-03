@@ -1,0 +1,204 @@
+table DimDate
+	lineageTag: 66d5116b-eac6-4454-9020-d05827d07c93
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		lineageTag: 118fcb60-e77a-4329-b3c2-2d7a44b1baaa
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarYear
+		dataType: int64
+		formatString: 0
+		lineageTag: fef69635-4d8e-4732-bc4d-ea9f428ddf5a
+		summarizeBy: none
+		sourceColumn: CalendarYear
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarHalfYear
+		dataType: string
+		lineageTag: d1f2ea70-48ec-46b9-b26d-908e785e0290
+		summarizeBy: none
+		sourceColumn: CalendarHalfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarter
+		dataType: string
+		lineageTag: 1c1246a7-3197-4fce-86c6-5ddb0ca5e0d3
+		summarizeBy: none
+		sourceColumn: CalendarQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarMonth
+		dataType: string
+		lineageTag: f44815c8-92c6-4a38-8528-1bcec356f2cf
+		summarizeBy: none
+		sourceColumn: CalendarMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarWeek
+		dataType: string
+		lineageTag: 32df52ec-7490-4eb3-8be7-0c7696f2405a
+		summarizeBy: none
+		sourceColumn: CalendarWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarDayofWeek
+		dataType: string
+		lineageTag: c0aec8a3-93ed-43d4-b5be-04d394e0c31c
+		summarizeBy: none
+		sourceColumn: CalendarDayofWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 268d0e4a-c280-432b-aa1e-8f56d7d27495
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalHalfYear
+		dataType: string
+		lineageTag: 1cbb493b-61c2-4502-a008-2f57b5d96bdd
+		summarizeBy: none
+		sourceColumn: FiscalHalfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarter
+		dataType: string
+		lineageTag: 1e105215-82ce-44cd-94e3-6cce2ef42c67
+		summarizeBy: none
+		sourceColumn: FiscalQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonth
+		dataType: string
+		lineageTag: 2ec09e68-a2cd-4d3c-9ead-dd75614da712
+		summarizeBy: none
+		sourceColumn: FiscalMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWorkday?
+		dataType: string
+		lineageTag: e4aaa6dc-56f7-488d-87fb-773d458fe526
+		summarizeBy: none
+		sourceColumn: IsWorkday?
+
+		annotation SummarizationSetBy = Automatic
+
+	column EuropeSeason
+		dataType: string
+		lineageTag: b46c6797-8464-4ed9-bebe-a625e49dede1
+		summarizeBy: none
+		sourceColumn: EuropeSeason
+
+		annotation SummarizationSetBy = Automatic
+
+	column NorthAmericaSeason
+		dataType: string
+		lineageTag: c5adb11f-cf43-47dc-b389-e7d16611e647
+		summarizeBy: none
+		sourceColumn: NorthAmericaSeason
+
+		annotation SummarizationSetBy = Automatic
+
+	column AsiaSeason
+		dataType: string
+		lineageTag: aa611dca-569b-4637-86dd-2ac1f7e2c277
+		summarizeBy: none
+		sourceColumn: AsiaSeason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CalendarDayofWeek Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: e19ae637-dd5a-4439-b82e-e5d7a5d49724
+		summarizeBy: none
+		sourceColumn: CalendarDayofWeek Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CalendarMonth Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 608132cb-83ab-479f-bd7e-bd1d6092e77b
+		summarizeBy: none
+		sourceColumn: CalendarMonth Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: 1cc1edbd-9387-4b76-80fa-96e09c1f69cc
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No' = MONTH(DimDate[Date])
+		formatString: 0
+		lineageTag: 988335fd-b572-443d-aa44-5856886db0a3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'CalendarYear Hierarchy'
+		lineageTag: 936efe71-b7ed-4c00-b511-a376af6a3cfc
+
+		level CalendarYear
+			lineageTag: 53568ffe-fb6c-4232-8df6-cbea059ad24e
+			column: CalendarYear
+
+		level CalendarQuarter
+			lineageTag: 8d8834db-914a-464b-b99d-c0760a64a37f
+			column: CalendarQuarter
+
+		level CalendarMonth
+			lineageTag: d04d53af-49f8-4f9f-adc1-09cc793a9bbb
+			column: CalendarMonth
+
+	hierarchy 'CalendarYear Hierarchy 2'
+		lineageTag: 1ff15f60-5891-4382-bb8c-95bb49029d9b
+
+		level CalendarYear
+			lineageTag: 175036e0-1bb6-4c67-834d-e83f7d2a485b
+			column: CalendarYear
+
+		level 'Month No'
+			lineageTag: 2955b208-9c2e-4785-8f11-01df5a7c5a7f
+			column: 'Month No'
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(p_ServerName, p_DBName),
+				    dbo_DimDate = Source{[Schema="dbo",Item="DimDate"]}[Data]
+				in
+				    dbo_DimDate
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,209 @@
+table 'Fact Sale'
+	lineageTag: 3a793d03-3006-46bd-b8b8-6d02333e142c
+
+	measure ReturnAmountPercentage = [Total Return Amount To Date]/[Total Sales Amount Period To Date]
+		formatString: 0.000%;-0.000%;0.000%
+		lineageTag: 5be39f86-8ffd-4522-a6e9-4673afdc0e51
+
+	measure 'Total Return Amount MTD' = TOTALMTD(SUM('Fact Sale'[ReturnAmount]), DimDate[Date])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a1e8cff5-baf0-44ba-a8e3-98a5fb813595
+
+	measure 'Total Return Amount YTD' = TOTALYTD(SUM('Fact Sale'[ReturnAmount]), DimDate[Date])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 0276e2bc-3664-4500-aa69-4f13f31a16f5
+
+	measure 'Total Return Amount To Date' =
+			
+			var selected_YTD_MTD = SELECTEDVALUE(LookUp[Value])
+			return if(selected_YTD_MTD = "YTD", [Total Return Amount YTD], [Total Return Amount MTD])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: dc332dfb-6259-4ddf-9b5b-3d6ba8ad43c3
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column SalesKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a778f98-87e0-4026-a7c5-99be8794b423
+		summarizeBy: count
+		sourceColumn: SalesKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceName
+		dataType: string
+		lineageTag: 2ce9c1a6-9849-40ff-9b8d-80b1ce008b36
+		summarizeBy: none
+		sourceColumn: SourceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b68bc365-cde7-4896-aea1-17756a63ba59
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelKey
+		dataType: int64
+		formatString: 0
+		lineageTag: fffafbe2-e62f-4343-87e9-add7539be405
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e7c3194-82e1-40f1-89c2-8c3579109e1d
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f538923d-b18b-4a94-b205-d027df3e4adc
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a15ae4e-0aa2-4624-a5a2-cddcef867061
+		summarizeBy: count
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 22bb9648-0760-4b13-b8d7-edb571876933
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 5bf7072b-be16-4d04-ba87-f0a99bc0686a
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 335f6818-c740-4243-b6ed-17591eb0693a
+		summarizeBy: sum
+		sourceColumn: SalesQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: da8cf02e-5a7f-4925-ad77-7e9581150511
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnAmount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: efac1ff5-9858-4e66-ac0a-25c9d13c072a
+		summarizeBy: sum
+		sourceColumn: ReturnAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column DiscountQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e25946d-462c-429d-a173-5b4f3ff1c773
+		summarizeBy: sum
+		sourceColumn: DiscountQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountAmount
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 19eae633-6255-4367-ab7b-5c88b3dbdb56
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalCost
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f71d70d4-099c-411f-8044-04c4e16e7456
+		summarizeBy: sum
+		sourceColumn: TotalCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column SalesAmount
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: aa291dbb-431d-47db-abe7-8de12ae88e67
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column RegionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b6604be-7c6d-40f7-9e99-ba63a03d754f
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d7c4c17d-c810-4472-9b55-5b5f0da06776
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 673f2c54-a9f3-40e9-96be-97ebf90e0f32
+			defaultHierarchy: LocalDateTable_562f08a2-06ec-4e10-9a38-3c3e3eeff955.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Sale' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(p_ServerName, p_DBName),
+				    dbo_FactSales = Source{[Schema="dbo",Item="FactSales"]}[Data]
+				in
+				    dbo_FactSales
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
